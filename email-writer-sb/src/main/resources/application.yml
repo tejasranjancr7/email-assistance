@@ -1,0 +1,9 @@
+spring:
+  application:
+    name: email-writer-sb
+
+groq:
+  api:
+    url: https://api.groq.com/openai/v1/chat/completions
+    key: ${GROK_KEY}
+    model: llama-3.3-70b-versatile
