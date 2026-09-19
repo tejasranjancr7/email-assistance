@@ -22,10 +22,9 @@ function getEmailContent() {
         if (content) {
             return content.innerText.trim();
         }
-        return '';
     }
+    return ''; // Moved outside the loop
 }
-
 
 function findComposeToolbar() {
     const selectors = [
@@ -39,9 +38,10 @@ function findComposeToolbar() {
         if (toolbar) {
             return toolbar;
         }
-        return null;
     }
+    return null; // Moved outside the loop
 }
+
 
 function injectButton() {
     const existingButton = document.querySelector('.ai-reply-button');

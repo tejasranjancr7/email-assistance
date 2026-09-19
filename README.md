@@ -1,16 +1,16 @@
 # 📧 AI Email Writer Assistant
 
-An intelligent, full-stack email reply generator powered by **Spring Boot 3**, **Groq AI (Llama 3.3 70B)**, **React + Vite**, and a **Chrome Extension** for direct Gmail integration.
+An intelligent, full-stack email reply generator powered by **Spring Boot 3**, **Groq AI**, **React + Vite**, and a **Chrome Extension** for direct Gmail integration.
 
 ---
 
 ## 🌟 Features
 
-- ⚡ **Ultra-fast AI Generation**: Powered by Groq's high-speed Llama 3.3 70B model.
+- ⚡ **Ultra-fast AI Generation**: Powered by Groq's high-speed LLM inference (defaults to `qwen/qwen3.8-27b`, easily configurable to other Groq models).
 - 🎯 **Tone Customization**: Generate replies with customized tones (*Professional*, *Casual*, *Friendly*, etc.).
 - 🌐 **Modern React Frontend**: Clean, responsive Material-UI interface with single-click clipboard copying.
 - 🧩 **Chrome Extension (Gmail Integration)**: Injects an AI assistant button directly inside Gmail's compose window.
-- 🔒 **Secure Configuration**: API keys managed safely through `.env` and `application.yml` (never hardcoded).
+- 🔒 **Secure Configuration**: API keys and models managed safely through `.env` and `application.yml` (never hardcoded).
 
 ---
 
@@ -34,7 +34,7 @@ email-writer/
 - **Lombok**
 - **Jackson**
 - **spring-dotenv** (automatic `.env` loading)
-- **Groq Cloud API** (`llama-3.3-70b-versatile`)
+- **Groq Cloud API** (OpenAI-compatible chat completions; defaults to `qwen/qwen3.8-27b`, supports `openai/gpt-oss-20b`, etc.)
 
 ### Frontend
 - **React 18**
@@ -69,6 +69,8 @@ Before running the project, make sure you have:
 2. Create a `.env` file in `email-writer-sb/`:
    ```properties
    GROQ_KEY=gsk_your_groq_api_key_here
+   # Optional: specify a custom model (defaults to qwen/qwen3.8-27b)
+   # GROQ_MODEL=openai/gpt-oss-20b
    ```
 
 3. Configure `src/main/resources/application.yml` (already configured):
@@ -80,8 +82,8 @@ Before running the project, make sure you have:
    groq:
      api:
        url: https://api.groq.com/openai/v1/chat/completions
-       key: ${GROQ_KEY}
-       model: llama-3.3-70b-versatile
+       key: ${GROQ_KEY:${GROK_KEY}}
+       model: ${GROQ_MODEL:qwen/qwen3.8-27b}
    ```
 
 4. Run the Spring Boot application:

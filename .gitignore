@@ -1,57 +1,73 @@
-# Root-Level .gitignore
+# ==========================================
+# Root-Level .gitignore for AI Email Writer
+# ==========================================
 
 # ---------------------------
-# General Ignored Files
+# Environment Variables & Secrets
+# ---------------------------
+.env
+.env.*
+!.env.example
+
+# ---------------------------
+# General & OS Temporary Files
 # ---------------------------
 *.log
 *.tmp
 *.swp
 *.bak
+*.~
 .DS_Store
 Thumbs.db
+*.sublime-workspace
 
 # ---------------------------
-# Ignore IDE and Editor Files
+# IDE and Editor Files
 # ---------------------------
 .idea/
 .vscode/
 *.iml
 *.ipr
 *.iws
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
 
 # ---------------------------
-# Java / Spring Boot Ignore
+# Java / Spring Boot (email-writer-sb)
 # ---------------------------
-target/                 # Maven or Gradle build directory
-*.class                 # Compiled bytecode files
-*.jar                   # Executable jar files
-*.war                   # Web archive files
-*.ear                   # Enterprise archive files
-*.db                    # Embedded database files (H2, etc.)
-hs_err_pid*             # JVM crash logs
-!src/main/resources/    # Keep resource files, ignore generated ones
+HELP.md
+target/
+*.class
+*.jar
+*.war
+*.ear
+*.db
+hs_err_pid*
+!.mvn/wrapper/maven-wrapper.jar
+!src/main/resources/
 
 # ---------------------------
-# Node.js / React Ignore
+# Node.js / React (email-writer-react)
 # ---------------------------
-node_modules/           # Installed npm dependencies
-npm-debug.log           # Debug log file
-yarn-debug.log
-yarn-error.log
-.env                    # Environment variables
-dist/                   # Production build folder (React)
-build/                  # Build output folder
-.cache/                 # Caching folders
-coverage/               # Test coverage output
-public/static/          # Generated static files
-*.lock                  # npm or yarn lock files
-*.gz                    # Compressed files
-package-lock.json       # Optional, if you use yarn instead of npm
-
-# ---------------------------
-# OS and System Files
-# ---------------------------
-*.~                     # Backup files
-*.bak
-*.swp
-*.sublime-workspace
+node_modules/
+dist/
+dist-ssr/
+build/
+.cache/
+coverage/
+public/static/
+*.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
